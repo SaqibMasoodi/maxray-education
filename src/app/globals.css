@@ -1,26 +1,310 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ========================================
+   MaxRay Education — Design System Tokens
+   ======================================== */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* --- Color Palette --- */
+  --color-primary: #000000;
+  --color-primary-container: #131b2e;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #7c839b;
+  --color-on-primary-fixed: #131b2e;
+  --color-on-primary-fixed-variant: #3f465c;
+  --color-primary-fixed: #dae2fd;
+  --color-primary-fixed-dim: #bec6e0;
+  --color-inverse-primary: #bec6e0;
+
+  --color-secondary: #4b41e1;
+  --color-secondary-container: #645efb;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #fffbff;
+  --color-on-secondary-fixed: #0f0069;
+  --color-on-secondary-fixed-variant: #3323cc;
+  --color-secondary-fixed: #e2dfff;
+  --color-secondary-fixed-dim: #c3c0ff;
+
+  --color-tertiary: #000000;
+  --color-tertiary-container: #002113;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #009668;
+  --color-on-tertiary-fixed: #002113;
+  --color-on-tertiary-fixed-variant: #005236;
+  --color-tertiary-fixed: #6ffbbe;
+  --color-tertiary-fixed-dim: #4edea3;
+
+  --color-surface: #fcf8fa;
+  --color-surface-dim: #dcd9db;
+  --color-surface-bright: #fcf8fa;
+  --color-surface-tint: #565e74;
+  --color-surface-variant: #e4e2e4;
+  --color-surface-container: #f0edef;
+  --color-surface-container-low: #f6f3f5;
+  --color-surface-container-high: #eae7e9;
+  --color-surface-container-highest: #e4e2e4;
+  --color-surface-container-lowest: #ffffff;
+  --color-on-surface: #1b1b1d;
+  --color-on-surface-variant: #45464d;
+  --color-inverse-surface: #303032;
+  --color-inverse-on-surface: #f3f0f2;
+
+  --color-background: #fcf8fa;
+  --color-on-background: #1b1b1d;
+
+  --color-outline: #76777d;
+  --color-outline-variant: #c6c6cd;
+
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #93000a;
+
+  /* --- Typography --- */
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  /* --- Spacing --- */
+  --spacing-base: 8px;
+  --spacing-gutter: 32px;
+  --spacing-section-gap: 120px;
+  --spacing-container-max: 1280px;
+  --spacing-block-padding: 80px;
+
+  /* --- Border Radius --- */
+  --radius-sm: 0.25rem;
+  --radius-DEFAULT: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* ========================================
+   Base Styles
+   ======================================== */
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-on-background);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* ========================================
+   Glassmorphism Utilities
+   ======================================== */
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.82);
+}
+
+
+
+
+/* ========================================
+   Organic Blobs
+   ======================================== */
+
+.organic-blob {
+  filter: blur(80px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.organic-blob-lg {
+  filter: blur(120px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ========================================
+   Mesh Background
+   ======================================== */
+
+.mesh-bg {
+  background:
+    radial-gradient(at 0% 0%, rgba(75, 65, 225, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(78, 222, 163, 0.06) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(100, 94, 251, 0.05) 0px, transparent 50%);
+}
+
+/* ========================================
+   Vibrant Gradient
+   ======================================== */
+
+.vibrant-gradient {
+  background: linear-gradient(90deg, #4b41e1 0%, #645efb 50%, #009668 100%);
+}
+
+.liquid-progress {
+  background: linear-gradient(90deg, #4b41e1, #645efb, #009668, #4b41e1);
+  background-size: 200% auto;
+  animation: liquidFlow 3s linear infinite;
+  box-shadow: 0 0 20px rgba(75, 65, 225, 0.4);
+}
+
+/* ========================================
+   Keyframe Animations
+   ======================================== */
+
+@keyframes meshShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes liquidFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.85; }
+}
+
+@keyframes drawCircle {
+  from { stroke-dashoffset: 552.92; }
+  to { stroke-dashoffset: 44.23; }
+}
+
+@keyframes drawPath {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes slideRight {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ========================================
+   Animation Utilities
+   ======================================== */
+
+.animate-slide-in-up {
+  animation: slideInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 15s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2s infinite ease-in-out;
+}
+
+.animate-draw-circle {
+  stroke-dasharray: 552.92;
+  stroke-dashoffset: 552.92;
+  animation: drawCircle 1.8s cubic-bezier(0.65, 0, 0.35, 1) forwards 0.5s;
+}
+
+.animate-draw-path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawPath 2.5s ease-out forwards;
+}
+
+.progress-fill {
+  transform-origin: left;
+  animation: slideRight 1.2s cubic-bezier(0.65, 0, 0.35, 1) forwards 1s;
+}
+
+/* ========================================
+   Component Styles
+   ======================================== */
+
+/* Material Icons */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  transition: transform 0.3s ease;
+}
+
+/* Quiz option hover */
+.quiz-option {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.quiz-option:hover {
+  transform: translateX(6px);
+}
+
+/* Button shared styles */
+.btn-primary {
+  background: var(--color-secondary);
+  color: var(--color-on-secondary);
+  font-weight: 700;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 4px 14px -3px rgba(75, 65, 225, 0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 30px -5px rgba(75, 65, 225, 0.5);
+}
+
+.btn-primary:active {
+  transform: scale(0.96);
+}
+
+.btn-secondary {
+  background: white;
+  border: 1px solid var(--color-outline-variant);
+  color: var(--color-on-surface);
+  font-weight: 700;
+  border-radius: var(--radius-xl);
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--color-surface-container-low);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-outline-variant);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-outline);
 }
