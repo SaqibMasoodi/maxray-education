@@ -12,7 +12,7 @@ export default function AboutPage() {
   return (
     <>
       <Navbar />
-      <main className="pt-24 pb-20 mesh-bg min-h-screen">
+      <main className="pt-24 pb-20 bg-white min-h-screen">
         {/* Hero */}
         <section className="px-6 md:px-8 max-w-[1280px] mx-auto mb-24">
           <div className="relative overflow-hidden bg-primary-container rounded-[3rem] p-12 md:p-20 text-white">

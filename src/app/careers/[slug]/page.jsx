@@ -1,5 +1,6 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import CareerSwitcher from "@/components/careers/CareerSwitcher";
 import Link from "next/link";
 import { careerPaths } from "@/data/careerPaths";
 
@@ -54,7 +55,7 @@ export default async function CareerPage({ params }) {
       <Navbar />
       <main className="pt-24 pb-20 mesh-bg min-h-screen">
         {/* Hero */}
-        <section className="px-6 md:px-8 max-w-[1280px] mx-auto mb-24">
+        <section className="px-6 md:px-8 max-w-[1280px] mx-auto mb-10">
           <div className="relative overflow-hidden bg-primary-container rounded-[3rem] p-12 md:p-20 text-white">
             <div className="absolute top-0 right-0 w-1/2 h-full bg-white/5 -skew-x-12 translate-x-1/4" />
             <div className="absolute -bottom-16 -right-16 opacity-10">
@@ -85,6 +86,9 @@ export default async function CareerPage({ params }) {
             </div>
           </div>
         </section>
+
+        {/* Career Switcher Tabs */}
+        <CareerSwitcher />
 
         {/* Stats */}
         <section className="px-6 md:px-8 max-w-[1280px] mx-auto mb-24">

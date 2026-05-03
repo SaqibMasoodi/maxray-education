@@ -3,18 +3,18 @@ import Footer from "@/components/layout/Footer";
 import HeroSection from "@/components/landing/HeroSection";
 import HowItWorks from "@/components/landing/HowItWorks";
 import CareerCategories from "@/components/landing/CareerCategories";
-import Testimonials from "@/components/landing/Testimonials";
+import EducationFacts from "@/components/landing/EducationFacts";
 import FinalCTA from "@/components/landing/FinalCTA";
 
 export default function HomePage() {
   return (
     <>
       <Navbar />
-      <main className="pt-16 mesh-bg">
+      <main className="bg-white">
         <HeroSection />
         <HowItWorks />
         <CareerCategories />
-        <Testimonials />
+        <EducationFacts />
         <FinalCTA />
       </main>
       <Footer />

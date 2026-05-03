@@ -5,7 +5,7 @@ export default function HowItWorks() {
   return (
     <section className="py-[120px] px-6 md:px-8 bg-white relative overflow-hidden">
       {/* Subtle background */}
-      <div className="absolute top-0 left-0 w-full h-full mesh-bg pointer-events-none" />
+      <div className="absolute top-0 left-0 w-full h-full bg-white pointer-events-none" />
 
       <div className="max-w-[1280px] mx-auto relative z-10">
         {/* Section Header */}

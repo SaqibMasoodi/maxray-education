@@ -9,6 +9,7 @@ import AcademicStep from "@/components/assessment/AcademicStep";
 import CareerStep from "@/components/assessment/CareerStep";
 import PreferencesStep from "@/components/assessment/PreferencesStep";
 import BehaviouralStep from "@/components/assessment/BehaviouralStep";
+import AssessmentSidebar from "@/components/assessment/AssessmentSidebar";
 import ProgressBar from "@/components/assessment/ProgressBar";
 
 const STEPS = [
@@ -22,6 +23,7 @@ const STEPS = [
 const initialFormData = {
   // Quick Form
   name: "",
+  email: "",
   phone: "",
   stage: "",
   stream: "",
@@ -62,8 +64,12 @@ export default function AssessmentPage() {
     setError("");
     if (currentStep === 0) {
       // Validate quick form
-      if (!formData.name || !formData.phone || !formData.stage || !formData.stream || !formData.goal) {
+      if (!formData.name || !formData.email || !formData.phone || !formData.stage || !formData.stream || !formData.goal) {
         setError("Please fill in all fields before continuing.");
+        return;
+      }
+      if (!formData.email.includes("@")) {
+        setError("Please enter a valid email address.");
         return;
       }
       if (formData.phone.length < 10) {
@@ -72,11 +78,13 @@ export default function AssessmentPage() {
       }
     }
     setCurrentStep((prev) => Math.min(prev + 1, STEPS.length - 1));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleBack = () => {
     setError("");
     setCurrentStep((prev) => Math.max(prev - 1, 0));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSubmit = async () => {
@@ -84,8 +92,8 @@ export default function AssessmentPage() {
     setError("");
 
     try {
-      // In V1, submit to Google Apps Script endpoint
       const appsScriptUrl = process.env.NEXT_PUBLIC_APPS_SCRIPT_URL;
+      const leadId = `MR-${Date.now().toString().slice(-6)}`;
 
       if (appsScriptUrl) {
         await fetch(appsScriptUrl, {
@@ -94,6 +102,7 @@ export default function AssessmentPage() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             ...formData,
+            leadId,
             timestamp: new Date().toISOString(),
             strongSubjects: formData.strongSubjects.join(", "),
             weakSubjects: formData.weakSubjects.join(", "),
@@ -103,14 +112,17 @@ export default function AssessmentPage() {
         });
       }
 
-      // Navigate to thank-you page with student data
       const params = new URLSearchParams({
+        leadId,
         name: formData.name,
         goal: formData.goal,
         phone: formData.phone,
+        email: formData.email,
+        stream: formData.stream,
       });
       router.push(`/thank-you?${params.toString()}`);
     } catch (err) {
+      console.error("Submission Error:", err);
       setError("Something went wrong. Please try again.");
       setIsSubmitting(false);
     }
@@ -138,67 +150,79 @@ export default function AssessmentPage() {
   return (
     <>
       <Navbar />
-      <main className="pt-24 pb-32 px-6 max-w-4xl mx-auto mesh-bg min-h-screen">
-        {/* Progress Section */}
-        <ProgressBar
-          steps={STEPS}
-          currentStep={currentStep}
-          totalSteps={STEPS.length}
-        />
-
-        {/* Question Section */}
-        <div className="animate-fade-in" key={currentStep}>
-          {renderStep()}
-        </div>
-
-        {/* Error */}
-        {error && (
-          <div className="mt-6 px-4 py-3 bg-error-container text-on-error-container rounded-xl text-sm font-medium flex items-center gap-2">
-            <span className="material-symbols-outlined text-base">error</span>
-            {error}
+      <main className="pt-32 pb-32 px-6 max-w-[1280px] mx-auto bg-white min-h-screen">
+        <div className="flex flex-col lg:flex-row gap-12 lg:gap-24">
+          {/* Sidebar - Desktop */}
+          <div className="lg:w-1/3 xl:w-1/4">
+            <AssessmentSidebar steps={STEPS} currentStep={currentStep} />
+            
+            {/* Mobile Progress Bar (Hidden on desktop) */}
+            <div className="lg:hidden">
+              <ProgressBar
+                steps={STEPS}
+                currentStep={currentStep}
+                totalSteps={STEPS.length}
+              />
+            </div>
           </div>
-        )}
 
-        {/* Navigation Controls */}
-        <div className="mt-12 flex flex-col md:flex-row justify-between items-center gap-6 border-t border-outline-variant/20 pt-8">
-          {currentStep > 0 ? (
-            <button
-              onClick={handleBack}
-              className="group flex items-center gap-2 font-semibold text-sm text-on-surface-variant hover:text-on-surface transition-colors uppercase tracking-widest"
-            >
-              <span className="material-symbols-outlined group-hover:-translate-x-1 transition-transform">
-                arrow_back
-              </span>
-              Previous
-            </button>
-          ) : (
-            <div />
-          )}
+          {/* Form Content */}
+          <div className="flex-grow max-w-3xl">
+            {/* Question Section */}
+            <div className="animate-fade-in min-h-[400px]" key={currentStep}>
+              {renderStep()}
+            </div>
 
-          <button
-            onClick={isLastStep ? handleSubmit : handleNext}
-            disabled={isSubmitting}
-            className="w-full md:w-auto px-10 py-4 bg-secondary text-on-secondary rounded-full font-bold text-lg hover:shadow-[0_12px_40px_-8px_rgba(75,65,225,0.5)] hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {isSubmitting ? (
-              <>
-                <span className="animate-spin material-symbols-outlined">
-                  progress_activity
-                </span>
-                Submitting...
-              </>
-            ) : isLastStep ? (
-              <>
-                Submit & Get My Path Preview
-                <span className="material-symbols-outlined">check_circle</span>
-              </>
-            ) : (
-              <>
-                Next
-                <span className="material-symbols-outlined">arrow_forward</span>
-              </>
+            {/* Error */}
+            {error && (
+              <div className="mt-8 px-5 py-4 bg-error-container text-on-error-container rounded-2xl text-sm font-semibold flex items-center gap-3 shadow-sm border border-error/10">
+                <span className="material-symbols-outlined text-xl">error</span>
+                {error}
+              </div>
             )}
-          </button>
+
+            {/* Navigation Controls */}
+            <div className="mt-12 flex flex-col md:flex-row justify-between items-center gap-6 border-t border-outline-variant/10 pt-10">
+              {currentStep > 0 ? (
+                <button
+                  onClick={handleBack}
+                  className="group flex items-center gap-3 font-bold text-sm text-on-surface-variant hover:text-secondary transition-all uppercase tracking-widest"
+                >
+                  <span className="material-symbols-outlined group-hover:-translate-x-1 transition-transform">
+                    arrow_back
+                  </span>
+                  Back
+                </button>
+              ) : (
+                <div />
+              )}
+
+              <button
+                onClick={isLastStep ? handleSubmit : handleNext}
+                disabled={isSubmitting}
+                className="w-full md:w-auto px-12 py-5 bg-secondary text-white rounded-2xl font-extrabold text-lg hover:shadow-[0_20px_50px_-12px_rgba(75,65,225,0.4)] hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {isSubmitting ? (
+                  <>
+                    <span className="animate-spin material-symbols-outlined">
+                      progress_activity
+                    </span>
+                    Saving Profile...
+                  </>
+                ) : isLastStep ? (
+                  <>
+                    Get My Career Roadmap
+                    <span className="material-symbols-outlined">verified</span>
+                  </>
+                ) : (
+                  <>
+                    Continue
+                    <span className="material-symbols-outlined">arrow_forward</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
         </div>
       </main>
       <Footer />

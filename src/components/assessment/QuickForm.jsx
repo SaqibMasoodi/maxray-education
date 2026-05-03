@@ -28,6 +28,20 @@ export default function QuickForm({ formData, updateFormData }) {
           />
         </div>
 
+        {/* Email */}
+        <div>
+          <label className="block text-sm font-bold text-on-surface mb-2">
+            Email Address
+          </label>
+          <input
+            type="email"
+            value={formData.email}
+            onChange={(e) => updateFormData("email", e.target.value)}
+            placeholder="you@example.com"
+            className="w-full px-5 py-4 bg-white/70 backdrop-blur-sm border border-outline-variant/30 rounded-2xl text-on-surface focus:ring-2 focus:ring-secondary focus:border-secondary transition-all outline-none text-base"
+          />
+        </div>
+
         {/* Phone */}
         <div>
           <label className="block text-sm font-bold text-on-surface mb-2">
