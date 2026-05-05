@@ -68,7 +68,7 @@ function ThankYouContent() {
         
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <a 
-            href={`https://wa.me/918493045943?text=${whatsappMessage}`} 
+            href={`https://wa.me/919810906692?text=${whatsappMessage}`} 
             target="_blank" 
             rel="noopener noreferrer"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-on-tertiary-container text-white font-bold rounded-2xl hover:scale-105 transition-all shadow-xl"

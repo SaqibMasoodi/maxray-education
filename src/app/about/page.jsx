@@ -78,6 +78,36 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* Team Section */}
+        <section className="px-6 md:px-8 max-w-[1280px] mx-auto mb-24">
+          <div className="bg-surface-container-low rounded-[3rem] p-10 md:p-16 border border-outline-variant/10">
+            <div className="flex flex-col md:flex-row gap-12 items-center">
+              <div className="w-full md:w-1/3 flex justify-center">
+                <div className="w-48 h-48 md:w-64 md:h-64 rounded-full bg-secondary/10 border-4 border-white shadow-xl flex items-center justify-center overflow-hidden">
+                   <span className="material-symbols-outlined text-secondary text-6xl" style={{ fontVariationSettings: "'FILL' 1" }}>person</span>
+                </div>
+              </div>
+              <div className="w-full md:w-2/3 text-center md:text-left">
+                <div className="text-secondary font-bold tracking-widest text-xs uppercase mb-2">
+                  Leadership
+                </div>
+                <h2 className="font-[var(--font-display)] text-3xl font-extrabold text-on-surface mb-2">
+                  Rouf Ahmad Shah
+                </h2>
+                <p className="text-on-surface-variant font-bold text-lg mb-6">Senior Counsellor & Founder</p>
+                <p className="text-on-surface-variant leading-relaxed mb-6 max-w-2xl">
+                  Since founding MaxRay Education in 2023, Rouf has been dedicated to demystifying the complex world of higher education for students in Srinagar and beyond. With a deep understanding of both Indian competitive exams (NEET/JEE) and international study pathways, he brings a human-first approach to career guidance.
+                </p>
+                <div className="flex items-center justify-center md:justify-start gap-4">
+                  <a href="https://wa.me/919810906692" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 bg-secondary/10 text-secondary rounded-full font-bold hover:bg-secondary/20 transition-all text-sm">
+                    <span className="material-symbols-outlined text-sm">chat</span> Connect Directly
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Why MaxRay */}
         <section className="px-6 md:px-8 max-w-[1280px] mx-auto mb-24">
           <div className="text-center mb-16">

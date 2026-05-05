@@ -11,7 +11,7 @@ export default function ContactPage() {
   return (
     <>
       <Navbar />
-      <main className="pt-24 pb-20 mesh-bg min-h-screen">
+      <main className="pt-24 pb-20 bg-white min-h-screen">
         <section className="px-6 md:px-8 max-w-[1280px] mx-auto">
           <div className="text-center mb-16">
             <div className="text-secondary font-bold tracking-widest text-xs uppercase mb-4">
@@ -32,23 +32,23 @@ export default function ContactPage() {
                 icon: "chat",
                 title: "WhatsApp",
                 detail: "Chat with us instantly",
-                href: "https://wa.me/918493045943",
+                href: "https://wa.me/919810906692",
                 color: "on-tertiary-container",
                 bg: "tertiary-fixed/20",
               },
               {
                 icon: "mail",
                 title: "Email",
-                detail: "hello@maxrayeducation.com",
-                href: "mailto:hello@maxrayeducation.com",
+                detail: "career.maxray@gmail.com",
+                href: "mailto:career.maxray@gmail.com",
                 color: "secondary",
                 bg: "secondary/10",
               },
               {
                 icon: "call",
                 title: "Phone",
-                detail: "+91 84930 45943",
-                href: "tel:+918493045943",
+                detail: "+91 9810906692",
+                href: "tel:+919810906692",
                 color: "on-secondary-fixed-variant",
                 bg: "secondary-fixed/30",
               },

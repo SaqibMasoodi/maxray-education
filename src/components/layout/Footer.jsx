@@ -18,15 +18,31 @@ export default function Footer() {
             <p className="text-sm text-on-surface-variant leading-relaxed mb-4">
               Helping students find clarity after 12th — India & Abroad options covered.
             </p>
-            <a
-              href="https://wa.me/918493045943"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-on-tertiary-container/10 text-on-tertiary-container rounded-full text-xs font-bold hover:bg-on-tertiary-container/20 transition-colors"
-            >
-              <span className="material-symbols-outlined text-base">chat</span>
-              WhatsApp Us
-            </a>
+            <div className="flex flex-col items-start gap-4 mb-4">
+              <a
+                href="https://wa.me/919810906692"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-on-tertiary-container/10 text-on-tertiary-container rounded-full text-xs font-bold hover:bg-on-tertiary-container/20 transition-colors"
+              >
+                <span className="material-symbols-outlined text-base">chat</span>
+                WhatsApp Us
+              </a>
+              <div className="text-xs text-on-surface-variant space-y-2 mt-2">
+                <p className="flex items-start gap-2">
+                  <span className="material-symbols-outlined text-[14px] mt-0.5">location_on</span>
+                  <span>89, Wani Manzil, 2nd Floor,<br/>Lambert Lane, Residency Road,<br/>Srinagar, J&K 190001</span>
+                </p>
+                <p className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-[14px]">mail</span>
+                  <a href="mailto:career.maxray@gmail.com" className="hover:text-secondary">career.maxray@gmail.com</a>
+                </p>
+                <p className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-[14px]">schedule</span>
+                  <span>Mon-Sat, 10 AM - 5 PM</span>
+                </p>
+              </div>
+            </div>
           </div>
 
           {/* Quick Links */}

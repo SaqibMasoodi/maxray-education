@@ -42,7 +42,7 @@ export default function FinalCTA() {
               <span className="material-symbols-outlined">rocket_launch</span>
             </Link>
             <a
-              href="https://wa.me/918493045943"
+              href="https://wa.me/919810906692"
               target="_blank"
               rel="noopener noreferrer"
               className="px-10 py-5 border-2 border-white/30 text-white font-extrabold rounded-2xl hover:bg-white/10 hover:border-white transition-all text-lg flex items-center justify-center gap-2"

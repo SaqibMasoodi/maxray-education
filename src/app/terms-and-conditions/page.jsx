@@ -94,12 +94,12 @@ export default function TermsPage() {
               </h2>
               <p>
                 For questions about these terms, contact us at{" "}
-                <a href="mailto:legal@maxrayeducation.com" className="text-secondary font-semibold hover:underline">
-                  legal@maxrayeducation.com
+                <a href="mailto:career.maxray@gmail.com" className="text-secondary font-semibold hover:underline">
+                  career.maxray@gmail.com
                 </a>{" "}
                 or via WhatsApp at{" "}
-                <a href="https://wa.me/918493045943" className="text-secondary font-semibold hover:underline">
-                  +91 84930 45943
+                <a href="https://wa.me/919810906692" className="text-secondary font-semibold hover:underline">
+                  +91 9810906692
                 </a>.
               </p>
             </section>

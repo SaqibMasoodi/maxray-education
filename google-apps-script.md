@@ -1,29 +1,23 @@
-# MaxRay Education - Google Apps Script Backend
+# MaxRay Education - Google Apps Script Backend (Single Sheet)
 
-This document contains the Google Apps Script code required to power the backend of the MaxRay Education assessment form. It acts as a webhook that receives JSON data from the Next.js frontend and writes it to a Google Sheet.
+This document contains the Google Apps Script code required to power the backend of the MaxRay Education assessment form. It writes everything into a single, clean database.
 
 ## 1. Setup Instructions
 
 1. Go to [Google Sheets](https://sheets.google.com) and create a new blank spreadsheet named **MaxRay Leads DB**.
-2. Create the following 6 tabs (worksheets) exactly as named below:
-   - `Leads`
-   - `Academic`
-   - `CareerPrefs`
-   - `Preferences`
-   - `Behavioural`
-   - `StatusLog`
+2. Create just one tab named exactly: `All Leads`. (You can delete "Sheet1").
 3. Open the **Extensions** menu > **Apps Script**.
 4. Delete any code in the editor and paste the complete script provided below.
 5. Click the **Save** (floppy disk) icon.
-6. (Optional but recommended) Run `setupHeaders()` once manually from the editor to generate the headers.
+6. Click the dropdown next to the "Run" button at the top, select `formatSheets`, and click **Run**. Grant any permissions requested. This will beautifully format your spreadsheet.
 7. Click the **Deploy** button > **New deployment**.
 8. In the "Select type" gear icon, choose **Web app**.
 9. Set the configuration to:
-   - Execute as: **Me**
+   - Execute as: **Me (career.maxray@gmail.com)**
    - Who has access: **Anyone**
-10. Click **Deploy**. (You may need to review permissions and click "Advanced" > "Go to...").
+10. Click **Deploy**.
 11. Copy the **Web app URL** provided.
-12. Add this URL to your Next.js project's `.env.local` file as `NEXT_PUBLIC_APPS_SCRIPT_URL`.
+12. Add this URL to your Vercel Dashboard Environment Variables as `NEXT_PUBLIC_APPS_SCRIPT_URL` and redeploy.
 
 ---
 
@@ -32,47 +26,75 @@ This document contains the Google Apps Script code required to power the backend
 ```javascript
 /**
  * MaxRay Education - Lead Capture Webhook
- * Handles POST requests from the Next.js frontend and writes to Google Sheets.
+ * Handles POST requests from the Next.js frontend and writes to a single Google Sheet.
  */
 
 // Configuration
-const SHEET_NAMES = {
-  LEADS: "Leads",
-  ACADEMIC: "Academic",
-  CAREER_PREFS: "CareerPrefs",
-  PREFERENCES: "Preferences",
-  BEHAVIOURAL: "Behavioural",
-  STATUS_LOG: "StatusLog"
-};
+const SHEET_NAME = "All Leads";
 
 // Branding
 const BRAND_NAME = "MaxRay Education";
-const BRAND_EMAIL = "masudisaqib1@gmail.com";
+const BRAND_EMAIL = "career.maxray@gmail.com";
+
+const HEADERS = [
+  "Timestamp", "Lead ID", "Name", "Email", "Phone", "Current Status", 
+  "10th Marks", "12th Stream", "12th Marks", "Exam Year", "Exam Score", 
+  "Preferred Field", "Countries of Interest", "Lead Status", "Counsellor Notes"
+];
 
 function setupHeaders() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
   
-  // Define headers for each sheet
-  const headers = {
-    [SHEET_NAMES.LEADS]: ["Timestamp", "Lead ID", "Name", "Email", "Phone", "Class/Stage", "Stream", "Primary Goal", "Status", "Counsellor Notes", "Next Action Date"],
-    [SHEET_NAMES.ACADEMIC]: ["Lead ID", "10th Marks", "12th Marks", "Strong Subjects", "Weak Subjects"],
-    [SHEET_NAMES.CAREER_PREFS]: ["Lead ID", "Fields of Interest", "Exam Prep Status", "No. of Attempts", "Aware of Backups"],
-    [SHEET_NAMES.PREFERENCES]: ["Lead ID", "India / Abroad / Both", "Countries of Interest", "Budget Range", "Location Flexibility"],
-    [SHEET_NAMES.BEHAVIOURAL]: ["Lead ID", "Daily Study Hours", "Stress Level", "Urgency"],
-    [SHEET_NAMES.STATUS_LOG]: ["Lead ID", "Changed At", "Old Status", "New Status", "Note"]
-  };
-
-  // Write headers if sheets are empty
-  for (const sheetName in headers) {
-    let sheet = ss.getSheetByName(sheetName);
-    if (!sheet) {
-      sheet = ss.insertSheet(sheetName);
-    }
-    if (sheet.getLastRow() === 0) {
-      sheet.appendRow(headers[sheetName]);
-      sheet.getRange(1, 1, 1, headers[sheetName].length).setFontWeight("bold").setBackground("#f3f0f2");
-    }
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
   }
+  
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(HEADERS);
+  }
+}
+
+/**
+ * Run this function manually ONE TIME from the Apps Script editor to format your sheets beautifully.
+ */
+function formatSheets() {
+  setupHeaders();
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName(SHEET_NAME);
+  const lastCol = HEADERS.length;
+
+  // 1. Style the Header Row (MaxRay Purple)
+  const headerRange = sheet.getRange(1, 1, 1, lastCol);
+  headerRange.setFontWeight("bold")
+             .setBackground("#4b41e1")
+             .setFontColor("#ffffff")
+             .setHorizontalAlignment("center")
+             .setVerticalAlignment("middle")
+             .setWrap(true);
+  
+  // 2. Freeze Top Row and First 3 Columns
+  sheet.setFrozenRows(1);
+  sheet.setFrozenColumns(3); // Freeze Timestamp, ID, Name
+
+  // 3. Add Status Dropdown for Lead Status
+  const statusCol = HEADERS.indexOf("Lead Status") + 1; // 1-indexed
+  const statusRule = SpreadsheetApp.newDataValidation()
+    .requireValueInList(["New Lead", "Contacted", "In Progress", "Closed - Won", "Closed - Lost"], true)
+    .build();
+  sheet.getRange(2, statusCol, 999, 1).setDataValidation(statusRule);
+
+  // 4. Add Alternating Colors (Banding)
+  sheet.getBandings().forEach(b => b.remove());
+  const dataRange = sheet.getRange(2, 1, Math.max(sheet.getLastRow() - 1, 100), lastCol);
+  dataRange.applyRowBanding(SpreadsheetApp.BandingTheme.LIGHT_GREY, false, false);
+  
+  // 5. Auto-resize columns
+  sheet.autoResizeColumns(1, lastCol);
+  
+  // Set fixed width for Counsellor Notes
+  const notesCol = HEADERS.indexOf("Counsellor Notes") + 1;
+  sheet.setColumnWidth(notesCol, 300);
 }
 
 /**
@@ -81,14 +103,11 @@ function setupHeaders() {
 function doPost(e) {
   try {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const leadsSheet = ss.getSheetByName(SHEET_NAMES.LEADS);
-    const academicSheet = ss.getSheetByName(SHEET_NAMES.ACADEMIC);
-    const careerPrefsSheet = ss.getSheetByName(SHEET_NAMES.CAREER_PREFS);
-    const prefsSheet = ss.getSheetByName(SHEET_NAMES.PREFERENCES);
-    const behavSheet = ss.getSheetByName(SHEET_NAMES.BEHAVIOURAL);
-    const statusLogSheet = ss.getSheetByName(SHEET_NAMES.STATUS_LOG);
-
-    if (!leadsSheet) setupHeaders();
+    let sheet = ss.getSheetByName(SHEET_NAME);
+    if (!sheet) {
+      setupHeaders();
+      sheet = ss.getSheetByName(SHEET_NAME);
+    }
 
     // Parse incoming JSON data
     let data;
@@ -101,66 +120,26 @@ function doPost(e) {
     const timestamp = new Date();
     const leadId = data.leadId || "MR-" + Date.now().toString().slice(-6);
 
-    // 1. Write to Leads Sheet
-    leadsSheet.appendRow([
+    // Write to Sheet
+    sheet.appendRow([
       timestamp,
       leadId,
       data.name || "",
       data.email || "",
       data.phone || "",
-      data.stage || "",
-      data.stream || "",
-      data.goal || "",
-      "New", 
-      "",    
-      ""     
-    ]);
-
-    // 2. Write to Academic Sheet
-    academicSheet.appendRow([
-      leadId,
+      data.currentStatus || "",
       data.marks10th || "",
+      data.stream12th || "",
       data.marks12th || "",
-      data.strongSubjects || "",
-      data.weakSubjects || ""
-    ]);
-
-    // 3. Write to CareerPrefs Sheet
-    careerPrefsSheet.appendRow([
-      leadId,
-      data.fieldsOfInterest || "",
-      data.examPrep || "",
-      data.attempts || "",
-      data.backupAwareness || ""
-    ]);
-
-    // 4. Write to Preferences Sheet
-    prefsSheet.appendRow([
-      leadId,
-      data.studyLocation || "",
+      data.examYear || "",
+      data.examScore || "",
+      data.preferredField || "",
       data.countriesOfInterest || "",
-      data.budget || "",
-      data.locationFlexibility || ""
+      "New Lead", // Default Status
+      ""          // Empty Notes
     ]);
 
-    // 5. Write to Behavioural Sheet
-    behavSheet.appendRow([
-      leadId,
-      data.studyHours || "",
-      data.stressLevel || "",
-      data.urgency || ""
-    ]);
-    
-    // 6. Write initial Status Log
-    statusLogSheet.appendRow([
-      leadId,
-      timestamp,
-      "-",
-      "New",
-      "Lead captured via Assessment Form"
-    ]);
-
-    // 7. Generate PDF and Email to Student (Skip if it's a test)
+    // Generate PDF and Email to Student (Skip if it's a test)
     const isTest = data.isTest || (data.name && data.name.includes("(Test)"));
     
     if (data.email && !isTest) {
@@ -193,15 +172,16 @@ function generateAndEmailReport(data, leadId) {
     <div style="font-family: sans-serif; padding: 40px; color: #1c1b1f;">
       <div style="border-bottom: 2px solid #4b41e1; padding-bottom: 20px; margin-bottom: 30px;">
         <h1 style="color: #4b41e1; margin: 0;">${BRAND_NAME}</h1>
-        <p style="margin: 5px 0; color: #49454f;">Career Assessment Report | Lead ID: ${leadId}</p>
+        <p style="margin: 5px 0; color: #49454f;">Career Assessment Summary | Lead ID: ${leadId}</p>
       </div>
       
       <h2 style="color: #4b41e1;">Student Profile</h2>
       <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
         <tr><td style="padding: 10px; border-bottom: 1px solid #e6e0e9; font-weight: bold;">Name</td><td style="padding: 10px; border-bottom: 1px solid #e6e0e9;">${data.name}</td></tr>
-        <tr><td style="padding: 10px; border-bottom: 1px solid #e6e0e9; font-weight: bold;">Stream</td><td style="padding: 10px; border-bottom: 1px solid #e6e0e9;">${data.stream}</td></tr>
-        <tr><td style="padding: 10px; border-bottom: 1px solid #e6e0e9; font-weight: bold;">Primary Goal</td><td style="padding: 10px; border-bottom: 1px solid #e6e0e9;">${data.goal}</td></tr>
-        <tr><td style="padding: 10px; border-bottom: 1px solid #e6e0e9; font-weight: bold;">Location Preference</td><td style="padding: 10px; border-bottom: 1px solid #e6e0e9;">${data.studyLocation}</td></tr>
+        <tr><td style="padding: 10px; border-bottom: 1px solid #e6e0e9; font-weight: bold;">Stream</td><td style="padding: 10px; border-bottom: 1px solid #e6e0e9;">${data.stream12th}</td></tr>
+        <tr><td style="padding: 10px; border-bottom: 1px solid #e6e0e9; font-weight: bold;">Current Status</td><td style="padding: 10px; border-bottom: 1px solid #e6e0e9;">${data.currentStatus}</td></tr>
+        <tr><td style="padding: 10px; border-bottom: 1px solid #e6e0e9; font-weight: bold;">Preferred Field</td><td style="padding: 10px; border-bottom: 1px solid #e6e0e9;">${data.preferredField}</td></tr>
+        <tr><td style="padding: 10px; border-bottom: 1px solid #e6e0e9; font-weight: bold;">Country Preference</td><td style="padding: 10px; border-bottom: 1px solid #e6e0e9;">${data.countriesOfInterest || 'Not Specified'}</td></tr>
       </table>
 
       <h2 style="color: #4b41e1;">Next Steps</h2>
@@ -233,28 +213,3 @@ function doOptions(e) {
     .setHeader("Access-Control-Allow-Origin", "*");
 }
 ```
-
-## 3. Testing the Script
-
-Replace `YOUR_WEB_APP_URL_HERE` with your actual deployment URL and run this in your terminal to test:
-
-```bash
-curl -L -X POST \
-  -H "Content-Type: application/json" \
-  -d '{
-    "leadId": "MR-TEST01",
-    "name": "Test Student",
-    "email": "your-email@example.com",
-    "phone": "9876543210",
-    "stage": "Class 12",
-    "stream": "PCM",
-    "goal": "Study Abroad",
-    "marks10th": "92%",
-    "strongSubjects": "Physics, Maths",
-    "studyLocation": "Abroad",
-    "budget": "20-40L"
-  }' \
-  "YOUR_WEB_APP_URL_HERE"
-```
-
-If successful, you should receive an email with the PDF attachment!

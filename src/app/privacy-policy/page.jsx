@@ -91,12 +91,12 @@ export default function PrivacyPolicyPage() {
               </h2>
               <p>
                 For any privacy-related queries, reach us at{" "}
-                <a href="mailto:privacy@maxrayeducation.com" className="text-secondary font-semibold hover:underline">
-                  privacy@maxrayeducation.com
+                <a href="mailto:career.maxray@gmail.com" className="text-secondary font-semibold hover:underline">
+                  career.maxray@gmail.com
                 </a>{" "}
                 or via WhatsApp at{" "}
-                <a href="https://wa.me/918493045943" className="text-secondary font-semibold hover:underline">
-                  +91 84930 45943
+                <a href="https://wa.me/919810906692" className="text-secondary font-semibold hover:underline">
+                  +91 9810906692
                 </a>.
               </p>
             </section>
