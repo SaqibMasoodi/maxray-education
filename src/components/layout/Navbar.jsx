@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 
 const careerLinks = [
@@ -59,6 +60,12 @@ export default function Navbar() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [mobileOpen]);
+
   const handleEnter = (key) => {
     clearTimeout(timeoutRef.current);
     setOpenDropdown(key);
@@ -69,7 +76,7 @@ export default function Navbar() {
   };
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 px-4 md:px-6 pt-3">
+    <div className="fixed top-0 left-0 right-0 z-[60] px-4 md:px-6 pt-3">
       <nav
         ref={navRef}
         className={`max-w-[1280px] mx-auto rounded-[2rem] transition-all duration-500 border border-secondary/10 ${
@@ -78,13 +85,17 @@ export default function Navbar() {
             : "bg-white/40 backdrop-blur-md border-white/30 shadow-sm"
         }`}
       >
-        <div className="flex justify-between items-center px-8 h-20">
+        <div className="flex justify-between items-center px-4 md:px-8 h-16 md:h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 font-[var(--font-display)] group">
-            <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center shadow-lg shadow-secondary/25 group-hover:scale-110 transition-transform">
-              <span className="text-white text-xs font-black tracking-tighter">MR</span>
-            </div>
-            <span className="text-xl font-extrabold tracking-tight text-on-surface">MaxRay Education</span>
+          <Link href="/" className="flex items-center gap-2 md:gap-3 font-[var(--font-display)] group">
+            <Image 
+              src="/logo/maxraylogo.png" 
+              alt="MaxRay Logo" 
+              width={36} 
+              height={36} 
+              className="rounded-xl group-hover:scale-105 transition-transform object-contain md:w-10 md:h-10"
+            />
+            <span className="text-base md:text-xl font-extrabold tracking-tight text-on-surface">MaxRay Education</span>
           </Link>
 
           {/* Desktop Nav */}
@@ -184,7 +195,7 @@ export default function Navbar() {
           {/* Mobile Hamburger */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden w-9 h-9 rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors"
+            className="md:hidden w-9 h-9 rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors relative z-[60]"
             aria-label="Toggle menu"
           >
             <span className="material-symbols-outlined text-xl">
@@ -192,67 +203,114 @@ export default function Navbar() {
             </span>
           </button>
         </div>
+      </nav>
 
-        {/* Mobile Menu */}
+      {/* Full-Screen Mobile Menu Overlay */}
+      <div
+        className={`md:hidden fixed inset-0 z-[55] transition-all duration-400 ease-out ${
+          mobileOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
+        }`}
+      >
+        {/* Backdrop */}
         <div
-          className={`md:hidden overflow-hidden transition-all duration-300 ease-out ${
-            mobileOpen ? "max-h-[700px] opacity-100" : "max-h-0 opacity-0"
+          className={`absolute inset-0 bg-white/95 backdrop-blur-2xl transition-opacity duration-300 ${
+            mobileOpen ? "opacity-100" : "opacity-0"
+          }`}
+          onClick={() => setMobileOpen(false)}
+        />
+
+        {/* Menu Content */}
+        <div
+          className={`relative z-10 flex flex-col h-full pt-24 pb-8 px-8 transition-transform duration-400 ease-out ${
+            mobileOpen ? "translate-y-0" : "-translate-y-8"
           }`}
         >
-          <div className="px-5 pb-5 pt-2 space-y-1 border-t border-outline-variant/10 max-h-[70vh] overflow-y-auto">
-            <Link href="/" className="block px-4 py-3 rounded-xl text-on-surface font-semibold text-sm hover:bg-secondary/5 hover:text-secondary transition-all" onClick={() => setMobileOpen(false)}>
+          <div className="flex-grow overflow-y-auto space-y-2">
+            <Link
+              href="/"
+              className="block px-4 py-4 rounded-2xl text-on-surface font-bold text-lg hover:bg-secondary/5 hover:text-secondary transition-all"
+              onClick={() => setMobileOpen(false)}
+            >
               Home
             </Link>
 
-            {/* Mobile: Career Paths */}
-            <div className="px-4 pt-3 pb-1">
-              <span className="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Career Paths</span>
+            {/* Career Paths Section */}
+            <div className="px-4 pt-4 pb-1">
+              <span className="text-[10px] font-extrabold text-on-surface-variant uppercase tracking-[0.2em]">
+                Career Paths
+              </span>
             </div>
             {careerLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="flex items-center gap-3 px-4 py-2.5 rounded-xl text-on-surface font-semibold text-sm hover:bg-secondary/5 hover:text-secondary transition-all"
+                className="flex items-center gap-4 px-4 py-3.5 rounded-2xl text-on-surface font-semibold text-base hover:bg-secondary/5 hover:text-secondary transition-all"
                 onClick={() => setMobileOpen(false)}
               >
-                <span className="material-symbols-outlined text-secondary/60 text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>{item.icon}</span>
-                {item.label}
+                <div className="w-10 h-10 rounded-xl bg-secondary/8 flex items-center justify-center shrink-0">
+                  <span
+                    className="material-symbols-outlined text-secondary text-xl"
+                    style={{ fontVariationSettings: "'FILL' 1" }}
+                  >
+                    {item.icon}
+                  </span>
+                </div>
+                <div>
+                  <div className="text-sm font-bold">{item.label}</div>
+                  <div className="text-xs text-on-surface-variant">{item.desc}</div>
+                </div>
               </Link>
             ))}
 
-            <div className="h-px bg-outline-variant/10 my-1" />
+            <div className="h-px bg-outline-variant/15 my-3 mx-4" />
 
             <Link
               href="/services"
-              className="block px-4 py-3 rounded-xl text-on-surface font-semibold text-sm hover:bg-secondary/5 hover:text-secondary transition-all"
+              className="block px-4 py-4 rounded-2xl text-on-surface font-bold text-lg hover:bg-secondary/5 hover:text-secondary transition-all"
               onClick={() => setMobileOpen(false)}
             >
               Our Services
             </Link>
-
-            <div className="h-px bg-outline-variant/10 my-1" />
-
-            {/* Mobile: Other Links */}
-            <Link href="/testimonials" className="block px-4 py-3 rounded-xl text-on-surface font-semibold text-sm hover:bg-secondary/5 hover:text-secondary transition-all" onClick={() => setMobileOpen(false)}>
+            <Link
+              href="/testimonials"
+              className="block px-4 py-4 rounded-2xl text-on-surface font-bold text-lg hover:bg-secondary/5 hover:text-secondary transition-all"
+              onClick={() => setMobileOpen(false)}
+            >
               Success Stories
             </Link>
-            <Link href="/contact" className="block px-4 py-3 rounded-xl text-on-surface font-semibold text-sm hover:bg-secondary/5 hover:text-secondary transition-all" onClick={() => setMobileOpen(false)}>
+            <Link
+              href="/contact"
+              className="block px-4 py-4 rounded-2xl text-on-surface font-bold text-lg hover:bg-secondary/5 hover:text-secondary transition-all"
+              onClick={() => setMobileOpen(false)}
+            >
               Contact
             </Link>
-            <Link href="/about" className="block px-4 py-3 rounded-xl text-on-surface font-semibold text-sm hover:bg-secondary/5 hover:text-secondary transition-all" onClick={() => setMobileOpen(false)}>
+            <Link
+              href="/about"
+              className="block px-4 py-4 rounded-2xl text-on-surface font-bold text-lg hover:bg-secondary/5 hover:text-secondary transition-all"
+              onClick={() => setMobileOpen(false)}
+            >
               About Us
             </Link>
+          </div>
 
+          {/* Bottom CTA */}
+          <div className="mt-auto pt-6">
             <Link
               href="/assessment"
-              className="block w-full text-center px-5 py-3 bg-secondary text-white font-bold rounded-xl text-sm mt-2"
+              className="block w-full text-center px-6 py-4 bg-secondary text-white font-extrabold rounded-2xl text-base shadow-xl shadow-secondary/25 hover:shadow-secondary/40 transition-all"
               onClick={() => setMobileOpen(false)}
             >
               Start Free Assessment
             </Link>
+            <p className="text-center text-xs text-on-surface-variant mt-3">
+              career.maxray@gmail.com · Mon–Sat 10 AM – 5 PM
+            </p>
           </div>
         </div>
-      </nav>
+      </div>
     </div>
   );
 }

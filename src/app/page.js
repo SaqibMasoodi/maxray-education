@@ -6,6 +6,15 @@ import CareerCategories from "@/components/landing/CareerCategories";
 import EducationFacts from "@/components/landing/EducationFacts";
 import FinalCTA from "@/components/landing/FinalCTA";
 
+export const metadata = {
+  title: "MaxRay Education — Find Your Career Path After 12th",
+  description:
+    "Confused after 12th? MaxRay Education helps NEET, JEE, and Study Abroad aspirants find clarity through structured assessment and expert counselling. Free career assessment — start now.",
+  alternates: {
+    canonical: "/",
+  },
+};
+
 export default function HomePage() {
   return (
     <>

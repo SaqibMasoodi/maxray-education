@@ -22,8 +22,8 @@ export default function HeroSection() {
       />
 
       {/* Organic Background Shapes */}
-      <div className="absolute top-[15%] right-[5%] w-[600px] h-[600px] bg-secondary/20 rounded-full blur-[100px] opacity-40"></div>
-      <div className="absolute -bottom-20 right-[25%] w-[400px] h-[400px] bg-tertiary-fixed/30 rounded-full blur-[80px] opacity-30"></div>
+      <div className="absolute top-[15%] right-[5%] w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-secondary/20 rounded-full blur-[100px] opacity-40"></div>
+      <div className="absolute -bottom-20 right-[25%] w-[200px] md:w-[400px] h-[200px] md:h-[400px] bg-tertiary-fixed/30 rounded-full blur-[80px] opacity-30"></div>
 
       <div className="max-w-[1280px] mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
         {/* Left Content Area */}
@@ -97,7 +97,7 @@ export default function HeroSection() {
           <div className="absolute bottom-[15%] left-[2%] w-6 h-6 bg-secondary-container rounded-full shadow-lg z-30 hidden lg:block"></div>
           
           {/* Main Hero Image (Overlapping shapes) */}
-          <div className="relative z-10 w-full max-w-[500px] overflow-visible">
+          <div className="relative z-10 w-full max-w-[350px] md:max-w-[500px] overflow-visible mx-auto">
             <img 
               alt="Expert Mentor" 
               className="w-full h-auto drop-shadow-[0_35px_35px_rgba(0,0,0,0.15)] rounded-[40%_60%_70%_30%_/_40%_50%_60%_50%] object-cover aspect-[4/5] bg-white" 

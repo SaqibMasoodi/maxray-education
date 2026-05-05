@@ -5,7 +5,7 @@ export default function FinalCTA() {
   return (
     <section className="py-[120px] px-6 md:px-8 overflow-hidden relative">
       <ScrollReveal>
-      <div className="max-w-[1280px] mx-auto bg-secondary rounded-[3rem] p-12 md:p-20 relative overflow-hidden shadow-2xl">
+      <div className="max-w-[1280px] mx-auto bg-secondary rounded-[2rem] md:rounded-[3rem] p-8 md:p-20 relative overflow-hidden shadow-2xl">
         {/* Internal animated background */}
         <div className="absolute inset-0 bg-gradient-to-br from-secondary via-secondary-container to-secondary opacity-50 animate-pulse" style={{ animationDuration: "4s" }} />
         <div className="absolute top-0 right-0 w-2/3 h-full bg-white/10 -skew-x-12 translate-x-1/4 backdrop-blur-[2px]" />

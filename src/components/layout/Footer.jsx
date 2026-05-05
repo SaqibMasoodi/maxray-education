@@ -1,16 +1,21 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Footer() {
   return (
     <footer className="bg-white/40 backdrop-blur-md border-t border-outline-variant/20">
       <div className="max-w-[1280px] mx-auto px-6 md:px-8 py-16">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mb-12">
           {/* Brand */}
-          <div className="col-span-2 md:col-span-1">
+          <div className="sm:col-span-2 md:col-span-1">
             <div className="flex items-center gap-2.5 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center shadow-md shadow-secondary/25">
-                <span className="text-white text-xs font-black tracking-tighter">MR</span>
-              </div>
+              <Image 
+                src="/logo/maxraylogo.png" 
+                alt="MaxRay Logo" 
+                width={32} 
+                height={32} 
+                className="rounded-lg object-contain"
+              />
               <span className="text-lg font-extrabold tracking-tight text-on-surface font-[var(--font-display)]">
                 MaxRay Education
               </span>

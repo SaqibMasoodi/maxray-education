@@ -80,7 +80,7 @@ export default function AboutPage() {
 
         {/* Team Section */}
         <section className="px-6 md:px-8 max-w-[1280px] mx-auto mb-24">
-          <div className="bg-surface-container-low rounded-[3rem] p-10 md:p-16 border border-outline-variant/10">
+          <div className="bg-surface-container-low rounded-[2rem] md:rounded-[3rem] p-6 md:p-16 border border-outline-variant/10">
             <div className="flex flex-col md:flex-row gap-12 items-center">
               <div className="w-full md:w-1/3 flex justify-center">
                 <div className="w-48 h-48 md:w-64 md:h-64 rounded-full bg-secondary/10 border-4 border-white shadow-xl flex items-center justify-center overflow-hidden">
